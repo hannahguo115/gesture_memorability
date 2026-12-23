@@ -24,9 +24,9 @@ Statistics print to the console, and the figures open in MATLAB.
 
 | File | Purpose |
 |---|---|
-| `CODES_analysisOnManuscript.m` | Main script: the analyses and figures in the Results section |
-| `raw_data_mediapipe_clean_data.m` | Computes gesture form features from `raw_data_mediapipe.csv` and saves `data_mediapipe.mat` |
-| `exclude_old_bias.m` | Helper: removes participants (or blocks) with at least as many false alarms as hits |
+| `CODES_analysisOnManuscript.m` | Main script: the analyses and figures in the Results section of the manuscript |
+| `raw_data_mediapipe_clean_data.m` | Computes gesture form features from `raw_data_mediapipe.csv` (coordinates extracted using MediaPipe) and saves `data_mediapipe.mat` |
+| `exclude_old_bias.m` | Helper: removes participants (or blocks) with old-response biad (at least as many false alarms as hits) |
 | `build_stim_data.m` | Helper: recomputes stimulus-level measures after exclusions |
 
 The main script covers, in order:
@@ -41,27 +41,12 @@ The main script covers, in order:
 | File | Contents |
 |---|---|
 | `data_av.mat`, `data_v.mat`, `data_a.mat` | Memory test data for each condition. `data` has one entry per participant; `stim_data` has one entry per stimulus |
-| `data_coding.mat` | Manually coded gesture and speech strategies (`data_cd`) |
+| `data_coding.mat` | Manually coded gesture and speech strategies |
 | `raw_data_mediapipe.csv` | Frame-by-frame wrist coordinates from MediaPipe |
-| `data_mediapipe.mat` | Gesture form features per stimulus (`data2`) and the sampled frames they come from (`data1`) |
-| `data_rating_v.mat` | Crowdsourced ratings used by default in the main script (`ratingdata_avg`) |
-| `data_rating_av.mat` | Alternative ratings file; see the comments in the main script to switch to it |
-| `consistency_results.mat` | Saved output of the split-half analyses |
-
-### Key variables
-
-- **Stimulus number:** `18 * (actor - 1) + segment`, from 1 to 360
-- **`answertype1`, `answertype2`, `anstype`:** 1 = hit, 2 = miss, 3 = false alarm, 4 = correct rejection; other values are not counted
-- **`hr`, `mr`, `far`, `crr`:** hit, miss, false alarm, and correct rejection rates
-- **`accept1`, `accept2`:** whether each of a participant's two test blocks is included (1 = included)
-- **`atypical`:** higher means less typical; the main script reverses it to `typical`
-- **MediaPipe columns:** `15` is the left wrist and `16` the right wrist; `x`, `y`, `z` are in meters from the midpoint of the hips, and `v` is visibility
-
-## Notes
-
-- The split-half analyses use random splits without a fixed seed, so results vary slightly between runs.
-- Running the main script overwrites `consistency_results.mat`; running the MediaPipe script overwrites `data_mediapipe.mat`.
-- The old-response bias exclusion is commented out by default. To apply it, uncomment that section near the top of the main script.
+| `data_mediapipe.mat` | Gesture form features per stimulus |
+| `data_rating_v.mat` | Crowdsourced ratings on visual-only stimuli (used in the manuscript) |
+| `data_rating_av.mat` | Crowdsourced ratings on audiovisual stimuli (see supplementary materials) |
+| `consistency_results.mat` | Saved output of the split-half conssitency analyses |
 
 ## Citation
 
